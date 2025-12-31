@@ -86,10 +86,23 @@ const Hero = () => {
             {showTyping && <span className="typing-text">Hi, I'm <span className="highlight">Muqeet Ahmad</span></span>}
           </span>
         </h1>
-        <p className="hero-description">
-          I build exceptional digital experiences with modern technologies.
-          Specializing in Django, Ruby on Rails, and React development.
+        <p className="hero-subtitle">
+          Full-Stack Developer & Software Engineer
         </p>
+        <div className="hero-stats">
+          <div className="stat-item">
+            <span className="stat-number">15+</span>
+            <span className="stat-label">Projects Delivered</span>
+          </div>
+          <div className="stat-item">
+            <span className="stat-number">10K+</span>
+            <span className="stat-label">Active Users</span>
+          </div>
+          <div className="stat-item">
+            <span className="stat-number">5+</span>
+            <span className="stat-label">Years Experience</span>
+          </div>
+        </div>
         <div className="hero-buttons">
           <a href="#projects" className="hero-btn primary" onClick={(e) => handleScroll(e, 'projects')}>
             View My Work

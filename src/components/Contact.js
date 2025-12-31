@@ -61,10 +61,15 @@ const Contact = () => {
       <div className="container">
         <ScrollAnimation className="fade-down">
           <h2 className="section-title">Get In Touch</h2>
+          <p className="section-subtitle">Let's discuss your next project or collaboration</p>
         </ScrollAnimation>
         <div className="contact-content">
           <ScrollAnimation className="fade-left">
             <div className="contact-info">
+              <div className="contact-intro">
+                <h3>Let's Connect</h3>
+                <p>I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision. Whether you have a question or just want to say hi, feel free to reach out!</p>
+              </div>
               <div className="contact-item">
                 <div className="contact-icon">📧</div>
                 <div className="contact-details">
@@ -72,6 +77,7 @@ const Contact = () => {
                   <a href="mailto:muqeetahmad25@gmail.com" className="contact-link">
                     muqeetahmad25@gmail.com
                   </a>
+                  <p className="contact-note">I typically respond within 24 hours</p>
                 </div>
               </div>
               <div className="contact-item">
@@ -81,6 +87,7 @@ const Contact = () => {
                   <a href="https://www.linkedin.com/in/muqeet-ahmad-523650214/" target="_blank" rel="noopener noreferrer" className="contact-link">
                     linkedin.com/in/muqeet-ahmad-523650214/
                   </a>
+                  <p className="contact-note">Let's connect and grow together</p>
                 </div>
               </div>
               <div className="contact-item">
@@ -90,6 +97,7 @@ const Contact = () => {
                   <a href="https://github.com/MuqeetJanjua/" target="_blank" rel="noopener noreferrer" className="contact-link">
                     github.com/MuqeetJanjua/
                   </a>
+                  <p className="contact-note">Check out my code and contributions</p>
                 </div>
               </div>
             </div>

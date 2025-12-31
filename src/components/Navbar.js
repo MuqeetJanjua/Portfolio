@@ -51,6 +51,7 @@ const Navbar = () => {
         <div className={`nav-links ${isMenuOpen ? 'active' : ''}`}>
           <a href="#home" onClick={(e) => handleScroll(e, 'home')}>Home</a>
           <a href="#about" onClick={(e) => handleScroll(e, 'about')}>About</a>
+          <a href="#services" onClick={(e) => handleScroll(e, 'services')}>Services</a>
           <a href="#projects" onClick={(e) => handleScroll(e, 'projects')}>Projects</a>
           <a href="#skills" onClick={(e) => handleScroll(e, 'skills')}>Skills</a>
           <a href="#contact" onClick={(e) => handleScroll(e, 'contact')}>Contact</a>

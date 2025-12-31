@@ -7,23 +7,23 @@ const Projects = () => {
   const projects = [
     {
       title: 'GanarPro',
-      description: 'A comprehensive construction project management tool that streamlines project tracking, resource allocation, and team collaboration.',
-      technologies: ['Django', 'React', 'PostgreSQL', 'AWS', 'PostHog', 'Heroku', 'Cloudinary'],
-      stats: '30% reduction in project completion time',
+      description: 'A comprehensive construction project management platform that revolutionizes how construction teams collaborate and manage projects. Features real-time tracking, AI-powered insights, automated workflows, and comprehensive analytics.',
+      technologies: ['Django', 'React', 'PostgreSQL', 'PostHog', 'Heroku', 'Cloudinary', 'Celery', 'Redis', 'Stripe', 'SendGrid', 'Open AI', 'Gemini'],
+      stats: '30% reduction in project completion time, 500+ active projects',
       link: 'https://app.ganarpro.com/'
     },
     {
       title: 'MovSentry',
-      description: 'A comprehensive cybersecurity training platform featuring phishing simulations, Outlook add-in, micro-training modules, and threat reporting system.',
-      technologies: ['Django', 'React', 'PostgreSQL', 'PostHog', 'VPS Hosting', 'Cloudinary', 'Outlook Add-in', 'AWS SES', 'Redis', 'Celery'],
-      stats: '75% reduction in phishing attempts, 50+ organizations, 10,000+ users',
+      description: 'An enterprise-grade cybersecurity training platform that helps organizations build human firewalls. Features realistic phishing simulations, interactive micro-training modules, Outlook integration, and comprehensive threat analytics.',
+      technologies: ['Django', 'React', 'PostgreSQL', 'PostHog', 'VPS Hosting', 'Cloudinary', 'Outlook Add-in', 'AWS SES', 'Redis', 'Celery', 'PostHog', 'Open AI'],
+      stats: '75% reduction in phishing attempts, 50+ organizations, 10,000+ active users',
       link: 'http://admin.movsentry.com/'
     },
     {
       title: 'CraftPositions',
-      description: 'A comprehensive online job platform connecting skilled craftsmen with potential employers, featuring advanced search, real-time notifications, and a robust matching algorithm.',
-      technologies: ['Django', 'React', 'PostgreSQL', 'AWS', 'Redis', 'Celery', 'Stripe', 'SendGrid'],
-      stats: '500+ job matches, 60% faster hiring, 10,000+ users',
+      description: 'A modern job marketplace connecting skilled craftsmen with employers. Features intelligent matching algorithms, real-time video interviews via Jitsi, secure payment processing, and comprehensive job management tools.',
+      technologies: ['Django', 'React', 'PostgreSQL', 'Redis', 'Celery', 'Stripe', 'SendGrid', 'Jitsi', 'Render', 'Firebase'],
+      stats: '500+ successful job matches, 60% faster hiring process, 10,000+ registered users',
       link: 'https://craftpositions.com/'
     },
     {
@@ -42,9 +42,23 @@ const Projects = () => {
     {
       title: 'La Beau POS Dashboard',
       description: 'A comprehensive shop management system for beauty salons and spas. Features appointment scheduling, inventory management, customer profiles, and sales analytics.',
-      technologies: ['Ruby on Rails', 'React', 'PostgreSQL', 'Heroku'],
+      technologies: ['Ruby on Rails', 'React', 'PostgreSQL', 'Heroku', 'AWS S3', 'Bitbucket'],
       stats: '50% increase in operational efficiency',
       link: 'https://labeaupos.com/'
+    },
+    {
+      title: 'BusinessMajlis.ai',
+      description: 'An innovative AI-powered business intelligence platform that helps professionals leverage artificial intelligence for business growth. Features AI insights, resource library, community discussions, and practical AI implementation guides.',
+      technologies: ['Django', 'React', 'PostgreSQL', 'VPS Hosting', 'Vercel', 'Cloudinary', 'SendGrid', 'PostHog'],
+      stats: 'AI-powered insights and business intelligence platform',
+      link: 'https://businessmajlis.ai/'
+    },
+    {
+      title: 'e-MedicalCertificate.com',
+      description: 'A digital healthcare platform revolutionizing medical certificate management in Pakistan. Provides secure, fast, and efficient digital medical certificates with government compliance and seamless user experience.',
+      technologies: ['Django', 'React', 'PostgreSQL', 'VPS Hosting', 'Vercel', 'Cloudinary', 'PostHog'],
+      stats: 'Streamlined digital healthcare documentation',
+      link: 'https://e-medicalcertificate.com/'
     }
   ];
 
@@ -52,7 +66,8 @@ const Projects = () => {
     <section id="projects" className="projects">
       <div className="container">
         <ScrollAnimation className="fade-down">
-          <h2 className="section-title">Projects</h2>
+          <h2 className="section-title">Featured Projects</h2>
+          <p className="section-subtitle">A showcase of my recent work and achievements</p>
         </ScrollAnimation>
         <div className="projects-grid">
           {projects.map((project, index) => (
@@ -66,9 +81,11 @@ const Projects = () => {
                       <span key={techIndex} className="tech-tag">{tech}</span>
                     ))}
                   </div>
-                  <div className="project-stats">
-                    <p>{project.stats}</p>
-                  </div>
+                  {project.stats && (
+                    <div className="project-stats">
+                      <p>{project.stats}</p>
+                    </div>
+                  )}
                   {project.link && (
                     <div className="project-links">
                       <a href={project.link} className="project-link" target="_blank" rel="noopener noreferrer">

@@ -36,10 +36,19 @@ body {
 }
 
 .section-title {
-  color: var(--text-color);
+  color: #3b82f6;
   position: relative;
   display: inline-block;
   margin-bottom: 40px;
+  font-size: 2.5rem;
+  font-weight: 700;
+  text-align: center;
+  width: 100%;
+  background: linear-gradient(135deg, #3b82f6 0%, #60a5fa 50%, #93c5fd 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 0 30px rgba(59, 130, 246, 0.3);
   opacity: 0;
   transform: translateY(-20px);
   animation: fadeInDown 0.8s ease forwards;
@@ -48,11 +57,19 @@ body {
 .section-title::after {
   content: '';
   position: absolute;
-  bottom: -10px;
-  left: 0;
-  width: 60px;
-  height: 3px;
-  background: linear-gradient(90deg, var(--primary-color), transparent);
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    #3b82f6 20%, 
+    #60a5fa 50%, 
+    #3b82f6 80%, 
+    transparent 100%);
+  border-radius: 2px;
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
   animation: expandLine 1s ease forwards;
 }
 
@@ -137,7 +154,7 @@ button:hover {
 /* Global section styles */
 section {
   padding: 80px 0;
-  background-color: var(--background-color);
+  background: linear-gradient(180deg, rgba(10, 10, 10, 0.95) 0%, rgba(15, 15, 15, 0.98) 100%);
   position: relative;
   overflow: hidden;
   scroll-margin-top: 100px;
@@ -155,8 +172,29 @@ section::before {
   top: 0;
   left: 0;
   right: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--border-color), transparent);
+  height: 2px;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(59, 130, 246, 0.3) 20%, 
+    rgba(96, 165, 250, 0.5) 50%, 
+    rgba(59, 130, 246, 0.3) 80%, 
+    transparent 100%);
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.2);
+  z-index: 1;
+}
+
+section::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 30%, rgba(59, 130, 246, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(96, 165, 250, 0.05) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
 }
 
 html {
