@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 
-const ScrollAnimation = ({ children, className = '', threshold = 0.1 }) => {
+const ScrollAnimation = ({ children, className = '', threshold = 0.1, delay = 0 }) => {
   const elementRef = useRef(null);
 
   useEffect(() => {
@@ -9,7 +9,9 @@ const ScrollAnimation = ({ children, className = '', threshold = 0.1 }) => {
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
+            setTimeout(() => {
+              entry.target.classList.add('visible');
+            }, delay);
           }
         });
       },
@@ -25,7 +27,7 @@ const ScrollAnimation = ({ children, className = '', threshold = 0.1 }) => {
         observer.unobserve(currentRef);
       }
     };
-  }, [threshold]);
+  }, [threshold, delay]);
 
   return (
     <div ref={elementRef} className={`scroll-animation ${className}`}>

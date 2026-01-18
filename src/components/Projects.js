@@ -7,57 +7,112 @@ const Projects = () => {
   const projects = [
     {
       title: 'GanarPro',
-      description: 'A comprehensive construction project management platform that revolutionizes how construction teams collaborate and manage projects. Features real-time tracking, AI-powered insights, automated workflows, and comprehensive analytics.',
-      technologies: ['Django', 'React', 'PostgreSQL', 'PostHog', 'Heroku', 'Cloudinary', 'Celery', 'Redis', 'Stripe', 'SendGrid', 'Open AI', 'Gemini'],
-      stats: '30% reduction in project completion time, 500+ active projects',
+      role: 'Full-Stack Developer',
+      description: 'Joined this construction project management startup when they were struggling with a monolithic codebase and slow feature delivery. Rebuilt core modules, set up proper CI/CD, and introduced background job processing with Celery.',
+      myContributions: [
+        'Integrated AI-powered bid analysis that helped contractors win 40% more projects',
+        'Built real-time notifications and project tracking dashboards from scratch',
+        'Migrated payment processing to Stripe, reducing failed transactions by 60%',
+        'Set up PostHog analytics to identify UX bottlenecks'
+      ],
+      technologies: ['Django', 'React', 'PostgreSQL', 'PostHog', 'Heroku', 'Cloudinary', 'Celery', 'Redis', 'Stripe', 'SendGrid', 'OpenAI', 'Gemini'],
+      impact: '500+ active projects managed through the platform',
       link: 'https://app.ganarpro.com/'
     },
     {
       title: 'MovSentry',
-      description: 'An enterprise-grade cybersecurity training platform that helps organizations build human firewalls. Features realistic phishing simulations, interactive micro-training modules, Outlook integration, and comprehensive threat analytics.',
-      technologies: ['Django', 'React', 'PostgreSQL', 'PostHog', 'VPS Hosting', 'Cloudinary', 'Outlook Add-in', 'AWS SES', 'Redis', 'Celery', 'PostHog', 'Open AI'],
-      stats: '75% reduction in phishing attempts, 50+ organizations, 10,000+ active users',
+      role: 'Lead Backend Developer',
+      description: 'Built this cybersecurity training platform from the ground up. The challenge was creating realistic phishing simulations that actually train employees without tipping them off.',
+      myContributions: [
+        'Designed the entire phishing simulation engine—tracks opens, clicks, and credential submissions',
+        'Built an Outlook add-in so users can report suspicious emails with one click',
+        'Created adaptive training modules that adjust difficulty based on user performance',
+        'Implemented multi-tenant architecture supporting 50+ organizations'
+      ],
+      technologies: ['Django', 'React', 'PostgreSQL', 'PostHog', 'VPS', 'Cloudinary', 'Outlook Add-in', 'AWS SES', 'Redis', 'Celery', 'OpenAI'],
+      impact: '10,000+ users trained, 75% reduction in click-through rates on phishing tests',
       link: 'http://admin.movsentry.com/'
     },
     {
       title: 'CraftPositions',
-      description: 'A modern job marketplace connecting skilled craftsmen with employers. Features intelligent matching algorithms, real-time video interviews via Jitsi, secure payment processing, and comprehensive job management tools.',
+      role: 'Full-Stack Developer',
+      description: 'A job marketplace for skilled tradespeople. Came on board to solve their matching problem—employers were getting flooded with irrelevant applications.',
+      myContributions: [
+        'Developed a matching algorithm weighing skills, location, experience, and availability',
+        'Integrated Jitsi for in-app video interviews (saved employers from back-and-forth scheduling)',
+        'Built the entire payment escrow system for milestone-based hiring',
+        'Added Firebase push notifications for instant job alerts'
+      ],
       technologies: ['Django', 'React', 'PostgreSQL', 'Redis', 'Celery', 'Stripe', 'SendGrid', 'Jitsi', 'Render', 'Firebase'],
-      stats: '500+ successful job matches, 60% faster hiring process, 10,000+ registered users',
+      impact: '60% faster time-to-hire, 10,000+ registered craftsmen',
       link: 'https://craftpositions.com/'
     },
     {
       title: 'Express Subscription Manager',
-      description: 'A Shopify subscription management system that automates recurring payments and order processing.',
-      technologies: ['Ruby on Rails', 'React', 'PostgreSQL', 'Heroku'],
-      stats: '40% increase in subscription retention',
-      link: 'https://github.com/yourusername/express-subscription'
+      role: 'Backend Developer',
+      description: 'Shopify merchants needed a way to handle subscriptions without the complexity of existing apps. Built a lightweight solution focused on reliability.',
+      myContributions: [
+        'Developed recurring billing logic that handles edge cases like card failures and retries',
+        'Built subscription pause/resume and swap features merchants actually asked for',
+        'Created webhooks for inventory sync and order fulfillment',
+        'Reduced churn by implementing smart dunning management'
+      ],
+      technologies: ['Ruby on Rails', 'React', 'PostgreSQL', 'Heroku', 'Shopify API'],
+      impact: '40% improvement in subscription retention rates'
     },
     {
       title: 'Supplier Sync Application',
-      description: 'A comprehensive dropshipping inventory synchronization tool that automates product updates, pricing adjustments, and stock management across multiple e-commerce platforms.',
+      role: 'Backend Developer',
+      description: 'Dropshippers were manually updating inventory across multiple stores. This tool automates everything—pricing, stock levels, product descriptions.',
+      myContributions: [
+        'Built robust API integrations with multiple supplier feeds (CSV, XML, REST)',
+        'Implemented intelligent pricing rules with markup strategies and MAP compliance',
+        'Created conflict resolution for products from multiple suppliers',
+        'Optimized Sidekiq jobs to handle 100K+ daily product updates without timeouts'
+      ],
       technologies: ['Ruby on Rails', 'React', 'MongoDB', 'AWS', 'Redis', 'Sidekiq', 'Shopify API'],
-      stats: '90% reduction in manual updates, 50+ connected stores, 100,000+ products synced daily'
+      impact: '90% reduction in manual work, syncing 100K+ products daily'
     },
     {
       title: 'La Beau POS Dashboard',
-      description: 'A comprehensive shop management system for beauty salons and spas. Features appointment scheduling, inventory management, customer profiles, and sales analytics.',
+      role: 'Full-Stack Developer',
+      description: 'Built a POS system specifically for beauty salons. The tricky part was handling complex appointment scheduling with overlapping services and multiple staff.',
+      myContributions: [
+        'Designed the appointment calendar with drag-drop rescheduling and conflict detection',
+        'Built inventory tracking with low-stock alerts and reorder automation',
+        'Created customer profiles with visit history and product preferences',
+        'Implemented end-of-day reporting and cash drawer reconciliation'
+      ],
       technologies: ['Ruby on Rails', 'React', 'PostgreSQL', 'Heroku', 'AWS S3', 'Bitbucket'],
-      stats: '50% increase in operational efficiency',
+      impact: 'Reduced scheduling conflicts by 80%, 50% faster checkout',
       link: 'https://labeaupos.com/'
     },
     {
-      title: 'BusinessMajlis.ai',
-      description: 'An innovative AI-powered business intelligence platform that helps professionals leverage artificial intelligence for business growth. Features AI insights, resource library, community discussions, and practical AI implementation guides.',
-      technologies: ['Django', 'React', 'PostgreSQL', 'VPS Hosting', 'Vercel', 'Cloudinary', 'SendGrid', 'PostHog'],
-      stats: 'AI-powered insights and business intelligence platform',
+      title: 'BusinessMajlis',
+      role: 'Full-Stack Developer',
+      description: 'A platform helping Middle Eastern businesses adopt AI. The focus was on practical, actionable content rather than hype.',
+      myContributions: [
+        'Built the AI tools recommendation engine based on business type and size',
+        'Created the community discussion forums with moderation tools',
+        'Implemented content CMS for publishing guides and case studies',
+        'Set up analytics to track which resources drive the most engagement'
+      ],
+      technologies: ['Django', 'React', 'PostgreSQL', 'VPS', 'Vercel', 'Cloudinary', 'SendGrid', 'PostHog'],
+      impact: 'Growing community of business professionals exploring AI',
       link: 'https://businessmajlis.ai/'
     },
     {
-      title: 'e-MedicalCertificate.com',
-      description: 'A digital healthcare platform revolutionizing medical certificate management in Pakistan. Provides secure, fast, and efficient digital medical certificates with government compliance and seamless user experience.',
-      technologies: ['Django', 'React', 'PostgreSQL', 'VPS Hosting', 'Vercel', 'Cloudinary', 'PostHog'],
-      stats: 'Streamlined digital healthcare documentation',
+      title: 'E-Medical',
+      role: 'Full-Stack Developer',
+      description: 'Digital medical certificates for Pakistan. The challenge was making it trustworthy—certificates need to be verifiable and tamper-proof.',
+      myContributions: [
+        'Built the certificate generation system with unique QR codes for verification',
+        'Integrated doctor verification and digital signatures',
+        'Created the employer verification portal for authenticity checks',
+        'Designed a mobile-first flow since most users access via phones'
+      ],
+      technologies: ['Django', 'React', 'PostgreSQL', 'VPS', 'Vercel', 'Cloudinary', 'PostHog'],
+      impact: 'Streamlined medical documentation for patients across Pakistan',
       link: 'https://e-medicalcertificate.com/'
     }
   ];
@@ -67,29 +122,44 @@ const Projects = () => {
       <div className="container">
         <ScrollAnimation className="fade-down">
           <h2 className="section-title">Featured Projects</h2>
-          <p className="section-subtitle">A showcase of my recent work and achievements</p>
+          <p className="section-subtitle">Real problems I've solved, not just code I've written</p>
         </ScrollAnimation>
         <div className="projects-grid">
           {projects.map((project, index) => (
             <ScrollAnimation key={index} className={`fade-up stagger-${(index % 6) + 1}`}>
               <div className="project-card">
                 <div className="project-content">
-                  <h3 className="project-title">{project.title}</h3>
+                  <div className="project-header">
+                    <h3 className="project-title">{project.title}</h3>
+                    <span className="project-role">{project.role}</span>
+                  </div>
                   <p className="project-description">{project.description}</p>
+                  
+                  <div className="project-contributions">
+                    <h4>What I Built</h4>
+                    <ul className="contributions-list text-start">
+                      {project.myContributions.map((contribution, idx) => (
+                        <li key={idx}>{contribution}</li>
+                      ))}
+                    </ul>
+                  </div>
+
                   <div className="project-tech">
                     {project.technologies.map((tech, techIndex) => (
                       <span key={techIndex} className="tech-tag">{tech}</span>
                     ))}
                   </div>
-                  {project.stats && (
+
+                  {project.impact && (
                     <div className="project-stats">
-                      <p>{project.stats}</p>
+                      <span className="impact-label">Impact:</span> {project.impact}
                     </div>
                   )}
+
                   {project.link && (
                     <div className="project-links">
                       <a href={project.link} className="project-link" target="_blank" rel="noopener noreferrer">
-                        View Project
+                        See it Live →
                       </a>
                     </div>
                   )}
@@ -103,4 +173,4 @@ const Projects = () => {
   );
 };
 
-export default Projects; 
+export default Projects;

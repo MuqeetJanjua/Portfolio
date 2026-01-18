@@ -12,8 +12,8 @@
 /* Fade In Up */
 .fade-up {
   opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
+  transform: translateY(30px);
+  transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
 .fade-up.visible {
@@ -24,8 +24,8 @@
 /* Fade In Down */
 .fade-down {
   opacity: 0;
-  transform: translateY(-20px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
+  transform: translateY(-30px);
+  transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
 .fade-down.visible {
@@ -36,8 +36,8 @@
 /* Fade In Left */
 .fade-left {
   opacity: 0;
-  transform: translateX(-20px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
+  transform: translateX(-40px);
+  transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
 .fade-left.visible {
@@ -48,8 +48,8 @@
 /* Fade In Right */
 .fade-right {
   opacity: 0;
-  transform: translateX(20px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
+  transform: translateX(40px);
+  transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
 .fade-right.visible {
@@ -60,13 +60,73 @@
 /* Scale In */
 .scale-in {
   opacity: 0;
-  transform: scale(0.9);
-  transition: opacity 0.6s ease, transform 0.6s ease;
+  transform: scale(0.8);
+  transition: opacity 0.8s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .scale-in.visible {
   opacity: 1;
   transform: scale(1);
+}
+
+/* Fade In Zoom */
+.fade-zoom {
+  opacity: 0;
+  transform: scale(0.7) translateY(20px);
+  transition: opacity 0.9s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.fade-zoom.visible {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+/* Bounce In */
+.bounce-in {
+  opacity: 0;
+  transform: scale(0.3) translateY(50px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.bounce-in.visible {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+/* Rotate In */
+.rotate-in {
+  opacity: 0;
+  transform: rotate(-10deg) scale(0.9);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.rotate-in.visible {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+/* Slide In Up with Bounce */
+.slide-up-bounce {
+  opacity: 0;
+  transform: translateY(60px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.slide-up-bounce.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Flip In */
+.flip-in {
+  opacity: 0;
+  transform: perspective(1000px) rotateY(-90deg);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.flip-in.visible {
+  opacity: 1;
+  transform: perspective(1000px) rotateY(0deg);
 }
 
 /* Staggered Animations */
@@ -75,4 +135,142 @@
 .stagger-3 { transition-delay: 0.3s; }
 .stagger-4 { transition-delay: 0.4s; }
 .stagger-5 { transition-delay: 0.5s; }
-.stagger-6 { transition-delay: 0.6s; } 
+.stagger-6 { transition-delay: 0.6s; }
+.stagger-7 { transition-delay: 0.7s; }
+.stagger-8 { transition-delay: 0.8s; }
+
+/* Mobile optimizations - reduce animation distances and times for smoother performance */
+@media (max-width: 768px) {
+  .scroll-animation {
+    transform: translateY(15px);
+    transition-duration: 0.5s;
+  }
+
+  .fade-up {
+    transform: translateY(20px);
+    transition-duration: 0.6s;
+  }
+
+  .fade-down {
+    transform: translateY(-20px);
+    transition-duration: 0.6s;
+  }
+
+  .fade-left {
+    transform: translateX(-25px);
+    transition-duration: 0.6s;
+  }
+
+  .fade-right {
+    transform: translateX(25px);
+    transition-duration: 0.6s;
+  }
+
+  .scale-in {
+    transform: scale(0.9);
+    transition-duration: 0.6s;
+  }
+
+  .fade-zoom {
+    transform: scale(0.85) translateY(15px);
+    transition-duration: 0.7s;
+  }
+
+  .bounce-in {
+    transform: scale(0.5) translateY(30px);
+    transition-duration: 0.6s;
+  }
+
+  .slide-up-bounce {
+    transform: translateY(40px);
+    transition-duration: 0.6s;
+  }
+
+  .flip-in {
+    transform: perspective(1000px) rotateY(-60deg);
+    transition-duration: 0.6s;
+  }
+
+  /* Reduce stagger delays on mobile */
+  .stagger-1 { transition-delay: 0.05s; }
+  .stagger-2 { transition-delay: 0.1s; }
+  .stagger-3 { transition-delay: 0.15s; }
+  .stagger-4 { transition-delay: 0.2s; }
+  .stagger-5 { transition-delay: 0.25s; }
+  .stagger-6 { transition-delay: 0.3s; }
+  .stagger-7 { transition-delay: 0.35s; }
+  .stagger-8 { transition-delay: 0.4s; }
+}
+
+/* Small mobile - even simpler animations for better performance */
+@media (max-width: 480px) {
+  .scroll-animation,
+  .fade-up,
+  .fade-down {
+    transform: translateY(12px);
+    transition-duration: 0.4s;
+  }
+
+  .fade-left,
+  .fade-right {
+    transform: translateX(0) translateY(12px);
+    transition-duration: 0.4s;
+  }
+
+  .scale-in,
+  .fade-zoom {
+    transform: scale(0.95);
+    transition-duration: 0.4s;
+  }
+
+  .bounce-in,
+  .slide-up-bounce {
+    transform: translateY(20px);
+    transition-duration: 0.4s;
+  }
+
+  .flip-in {
+    transform: translateY(12px);
+    transition-duration: 0.4s;
+  }
+
+  /* Minimal stagger on small mobile */
+  .stagger-1 { transition-delay: 0s; }
+  .stagger-2 { transition-delay: 0.05s; }
+  .stagger-3 { transition-delay: 0.1s; }
+  .stagger-4 { transition-delay: 0.1s; }
+  .stagger-5 { transition-delay: 0.15s; }
+  .stagger-6 { transition-delay: 0.15s; }
+  .stagger-7 { transition-delay: 0.2s; }
+  .stagger-8 { transition-delay: 0.2s; }
+}
+
+/* Respect user preference for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-animation,
+  .fade-up,
+  .fade-down,
+  .fade-left,
+  .fade-right,
+  .scale-in,
+  .fade-zoom,
+  .bounce-in,
+  .rotate-in,
+  .slide-up-bounce,
+  .flip-in {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .stagger-1,
+  .stagger-2,
+  .stagger-3,
+  .stagger-4,
+  .stagger-5,
+  .stagger-6,
+  .stagger-7,
+  .stagger-8 {
+    transition-delay: 0s;
+  }
+}
