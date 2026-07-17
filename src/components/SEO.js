@@ -54,7 +54,7 @@ const SEO = () => {
           "url": siteUrl,
           "sameAs": [
             "https://github.com/MuqeetJanjua",
-            "https://linkedin.com/in/muqeet-ahmad-523650214/"
+            "https://linkedin.com/in/muqeet-ahmad-ma/"
           ],
           "jobTitle": "Full Stack Developer & Founder",
           "worksFor": {
