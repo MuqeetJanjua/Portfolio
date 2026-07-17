@@ -1,31 +1,36 @@
 import React from 'react';
-import '../styles/Footer.css';
+import { Link, useLocation } from 'react-router-dom';
 
 const Footer = () => {
-  const currentYear = new Date().getFullYear();
+  const year = new Date().getFullYear();
+  const location = useLocation();
+
+  const handleBack = (e) => {
+    e.preventDefault();
+    if (location.pathname === '/') {
+      document.getElementById('home')?.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
 
   return (
-    <footer className="footer">
-      <div className="container">
-        <div className="footer-content">
-          <div className="footer-info">
-            <p>&copy; {currentYear} Muqeet Janjua. All rights reserved.</p>
-          </div>
-          <div className="footer-links">
-            <a href="https://github.com/MuqeetJanjua" target="_blank" rel="noopener noreferrer">
-              GitHub
-            </a>
-            <a href="https://linkedin.com/in/muqeet-ahmad-523650214/" target="_blank" rel="noopener noreferrer">
-              LinkedIn
-            </a>
-            <a href="mailto:muqeetahmad25@gmail.com">
-              Email
-            </a>
-          </div>
+    <footer className="footer" role="contentinfo">
+      <div className="footer-inner">
+        <p className="footer-copy">© {year} Muqeet Ahmad</p>
+        <div className="footer-actions">
+          {location.pathname !== '/' && (
+            <Link to="/" className="footer-link">
+              ← Home
+            </Link>
+          )}
+          <button type="button" className="footer-back" onClick={handleBack}>
+            Back to top ↑
+          </button>
         </div>
       </div>
     </footer>
   );
 };
 
-export default Footer; 
+export default Footer;

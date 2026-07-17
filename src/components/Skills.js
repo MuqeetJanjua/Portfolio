@@ -1,112 +1,150 @@
-import React from 'react';
-import '../styles/Skills.css';
-import '../styles/ScrollAnimation.css';
+import React, { useRef, useEffect } from 'react';
+import AnimatedNumber from './AnimatedNumber';
 import ScrollAnimation from '../utils/ScrollAnimation';
+import { SKILL_CATEGORIES, TECHNOLOGY_GROUPS, METHODOLOGY } from '../data/skills';
+import { useSectionScrollFx } from '../utils/useSectionScrollFx';
+import '../styles/ScrollAnimation.css';
 
 const Skills = () => {
-  const skillsCategories = [
-    {
-      title: 'Frontend',
-      icon: '🎨',
-      skills: [
-        { name: 'React', logo: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original.svg' },
-        { name: 'JavaScript', logo: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg' },
-        { name: 'TypeScript', logo: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/typescript/typescript-original.svg' },
-        { name: 'HTML5', logo: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original.svg' },
-        { name: 'CSS3', logo: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/css3/css3-original.svg' },
-        { name: 'Redux', logo: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/redux/redux-original.svg' },
-        { name: 'Material UI', logo: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/materialui/materialui-original.svg' },
-        { name: 'Bootstrap', logo: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/bootstrap/bootstrap-plain.svg' }
-      ]
-    },
-    {
-      title: 'Backend',
-      icon: '⚙️',
-      skills: [
-        { name: 'Python', logo: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg' },
-        { name: 'Django', logo: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/django/django-plain.svg' },
-        { name: 'FastAPI', logo: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/fastapi/fastapi-original.svg' },
-        { name: 'Ruby on Rails', logo: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/rails/rails-original-wordmark.svg' },
-        { name: 'Node.js', logo: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/nodejs/nodejs-original.svg' },
-        { name: 'GraphQL', logo: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/graphql/graphql-plain.svg' },
-        { name: 'Flask', logo: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/flask/flask-original.svg' },
-        { name: 'Ruby', logo: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/ruby/ruby-original.svg' }
-      ]
-    },
-    {
-      title: 'Database',
-      icon: '💾',
-      skills: [
-        { name: 'PostgreSQL', logo: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/postgresql/postgresql-original.svg' },
-        { name: 'MongoDB', logo: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/mongodb/mongodb-original.svg' },
-        { name: 'Redis', logo: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/redis/redis-original.svg' },
-        { name: 'MySQL', logo: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/mysql/mysql-original.svg' },
-        { name: 'SQLite', logo: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/sqlite/sqlite-original.svg' },
-        { name: 'Elasticsearch', logo: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/elasticsearch/elasticsearch-original.svg' }
-      ]
-    },
-    {
-      title: 'DevOps & Cloud',
-      icon: '☁️',
-      skills: [
-        { name: 'AWS', logo: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/amazonwebservices/amazonwebservices-original-wordmark.svg' },
-        { name: 'Docker', logo: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/docker/docker-original.svg' },
-        { name: 'Git', logo: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/git/git-original.svg' },
-        { name: 'GitHub', logo: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/github/github-original.svg' },
-        { name: 'Heroku', logo: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/heroku/heroku-original.svg' },
-        { name: 'Linux', logo: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/linux/linux-original.svg' },
-        { name: 'GitLab', logo: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/gitlab/gitlab-original.svg' },
-        { name: 'NPM', logo: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/npm/npm-original-wordmark.svg' }
-      ]
-    },
-    {
-      title: 'Tools & Services',
-      icon: '🛠️',
-      skills: [
-        { name: 'VS Code', logo: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/vscode/vscode-original.svg' },
-        { name: 'Postman', logo: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/postman/postman-original.svg' },
-        { name: 'Firebase', logo: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/firebase/firebase-plain.svg' },
-        { name: 'Jira', logo: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/jira/jira-original.svg' },
-        { name: 'Slack', logo: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/slack/slack-original.svg' },
-        { name: 'PyCharm', logo: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/pycharm/pycharm-original.svg' }
-      ]
-    }
-  ];
+  const barsRef = useRef([]);
+  const sectionRef = useSectionScrollFx();
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            barsRef.current.forEach((bar, i) => {
+              if (!bar) return;
+              setTimeout(() => {
+                bar.style.width = `${bar.dataset.level}%`;
+              }, i * 40);
+            });
+            observer.disconnect();
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  let barIndex = 0;
 
   return (
-    <section id="skills" className="skills">
+    <section id="skills" className="section skills-section section-fx" ref={sectionRef}>
+      <div className="section-fx-orbit section-fx-orbit--skills" aria-hidden="true" />
       <div className="container">
         <ScrollAnimation className="fade-down">
-          <h2 className="section-title">Skills & Technologies</h2>
-          <p className="section-subtitle">Technologies I work with to build amazing products</p>
+          <div className="section-header">
+            <span className="section-tag">Expertise</span>
+            <h2 className="section-title">Skills & Technologies</h2>
+            <p className="section-lede">
+              Depth across the stack—frontend polish, backend reliability, data modeling, and how I ship. Bars reflect
+              relative comfort from years of production work, not a quiz score.
+            </p>
+          </div>
         </ScrollAnimation>
-        <div className="skills-categories">
-          {skillsCategories.map((category, categoryIndex) => (
-            <ScrollAnimation key={categoryIndex} className={`fade-up stagger-${categoryIndex + 1}`}>
-              <div className="skill-category-card">
-                <div className="category-header">
-                  <span className="category-icon">{category.icon}</span>
-                  <h3 className="category-title">{category.title}</h3>
-                </div>
-                <div className="skills-grid">
-                  {category.skills.map((skill, skillIndex) => (
-                    <div key={skillIndex} className="skill-item" title={skill.name}>
-                      <div className="skill-logo-wrapper">
-                        <img src={skill.logo} alt={skill.name} className="skill-logo" />
-                        <div className="skill-overlay">
+
+        <div className="skills-detailed section-fx-parallax">
+          {SKILL_CATEGORIES.map((cat, ci) => (
+            <ScrollAnimation key={cat.id} className={`fade-up stagger-${Math.min(ci + 1, 4)}`}>
+              <section className="skill-category-block" aria-labelledby={`skill-cat-${cat.id}`}>
+                <h3 id={`skill-cat-${cat.id}`} className="skill-category-heading">
+                  {cat.title}
+                </h3>
+                <p className="skill-category-blurb">{cat.blurb}</p>
+                <div className="skills-bars skills-bars--compact">
+                  {cat.skills.map((skill) => {
+                    const idx = barIndex;
+                    barIndex += 1;
+                    return (
+                      <div key={skill.name} className="skill-item">
+                        <div className="skill-label">
                           <span className="skill-name">{skill.name}</span>
+                          <AnimatedNumber className="skill-pct" end={skill.level} suffix="%" duration={950} threshold={0.12} />
+                        </div>
+                        <p className="skill-detail">{skill.detail}</p>
+                        <div className="skill-track">
+                          <div
+                            className="skill-bar"
+                            ref={(el) => {
+                              barsRef.current[idx] = el;
+                            }}
+                            data-level={skill.level}
+                            style={{ width: '0%' }}
+                          />
                         </div>
                       </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
-              </div>
+              </section>
             </ScrollAnimation>
           ))}
         </div>
+
+        <ScrollAnimation className="fade-up stagger-2">
+          <div className="tech-inventory">
+            <h3 className="tech-inventory-heading">Technology inventory</h3>
+            <p className="tech-inventory-lede">
+              Grouped by lane—useful for stack overlap, hiring conversations, and where I can ramp fastest on a new codebase.
+            </p>
+            <div className="tech-inventory-grid">
+              {TECHNOLOGY_GROUPS.map((group, gi) => (
+                <ScrollAnimation key={group.title} className={`scale-in stagger-${Math.min(gi + 1, 6)}`}>
+                  <div className="tech-inventory-card">
+                    <h4 className="tech-inventory-card-title">{group.title}</h4>
+                    <ul className="tech-inventory-list">
+                      {group.items.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </ScrollAnimation>
+              ))}
+            </div>
+          </div>
+        </ScrollAnimation>
+
+        <ScrollAnimation className="fade-left">
+          <div className="methodology-block">
+            <h3 className="methodology-heading">How I work</h3>
+            <div className="methodology-grid">
+              {METHODOLOGY.map((m, mi) => (
+                <ScrollAnimation key={m.title} className={`fade-up stagger-${Math.min(mi + 1, 5)}`}>
+                  <div className="methodology-card">
+                    <h4 className="methodology-card-title">{m.title}</h4>
+                    <p className="methodology-card-text">{m.text}</p>
+                  </div>
+                </ScrollAnimation>
+              ))}
+            </div>
+          </div>
+        </ScrollAnimation>
+
+        <ScrollAnimation className="fade-up">
+          <div className="stats-row stats-row--skills-footer">
+            <div className="stat">
+              <AnimatedNumber className="stat-number" end={3} suffix="+" duration={900} />
+              <span className="stat-label">Years shipping production</span>
+            </div>
+            <div className="stat">
+              <AnimatedNumber className="stat-number" end={20} suffix="+" duration={1100} />
+              <span className="stat-label">Projects delivered</span>
+            </div>
+            <div className="stat">
+              <AnimatedNumber className="stat-number" end={15} suffix="+" duration={1000} />
+              <span className="stat-label">Core technologies</span>
+            </div>
+          </div>
+        </ScrollAnimation>
       </div>
     </section>
   );
 };
 
-export default Skills; 
+export default Skills;

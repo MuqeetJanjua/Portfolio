@@ -1,14 +1,12 @@
 import React from 'react';
+import { Routes, Route } from 'react-router-dom';
 import './App.css';
+import ScrollToTop from './components/ScrollToTop';
 import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import About from './components/About';
-import Services from './components/Services';
-import Projects from './components/Projects';
-import Skills from './components/Skills';
-import Contact from './components/Contact';
 import Footer from './components/Footer';
-import { Analytics } from "@vercel/analytics/react";
+import Home from './pages/Home';
+import ProjectDetail from './pages/ProjectDetail';
+import { Analytics } from '@vercel/analytics/react';
 
 function App() {
   return (
@@ -16,13 +14,12 @@ function App() {
       <Analytics mode="production" />
       <Navbar />
       <main>
-        <Hero />
-        <About />
-        <Services />
-        <Projects />
-        <Skills />
-        <Contact />
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/projects/:slug" element={<ProjectDetail />} />
+        </Routes>
       </main>
+      <ScrollToTop />
       <Footer />
     </div>
   );
