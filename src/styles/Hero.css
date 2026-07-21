@@ -13,8 +13,8 @@
   inset: 0;
   z-index: 0;
   background:
-    radial-gradient(ellipse 80% 50% at 70% 20%, rgba(94, 234, 212, 0.08), transparent 55%),
-    radial-gradient(ellipse 60% 40% at 10% 80%, rgba(94, 234, 212, 0.04), transparent 50%),
+    radial-gradient(ellipse 80% 50% at 70% 20%, rgba(59, 130, 246, 0.08), transparent 55%),
+    radial-gradient(ellipse 60% 40% at 10% 80%, rgba(59, 130, 246, 0.04), transparent 50%),
     linear-gradient(180deg, #070809 0%, #0a0d10 50%, #070809 100%);
 }
 
@@ -36,7 +36,7 @@
   background: linear-gradient(
     180deg,
     transparent 0%,
-    rgba(94, 234, 212, 0.03) 50%,
+    rgba(59, 130, 246, 0.03) 50%,
     transparent 100%
   );
   background-size: 100% 220%;
@@ -57,7 +57,7 @@
   height: min(42vw, 28rem);
   top: 12%;
   right: 8%;
-  background: var(--accent-glow);
+  background: rgba(59, 130, 246, 0.25);
   opacity: 0.35;
   animation: glowPulse 8s ease-in-out infinite;
 }
@@ -67,7 +67,7 @@
   height: min(30vw, 18rem);
   bottom: 18%;
   left: 5%;
-  background: rgba(94, 234, 212, 0.15);
+  background: rgba(59, 130, 246, 0.15);
   opacity: 0.4;
   animation: glowPulse 10s ease-in-out infinite reverse;
 }
@@ -169,7 +169,7 @@
 }
 
 .tok-str {
-  color: var(--accent);
+  color: var(--primary);
 }
 
 .tok-op {
@@ -177,7 +177,7 @@
 }
 
 .tok-prompt {
-  color: var(--accent);
+  color: var(--primary);
   margin-right: 0.4rem;
 }
 
@@ -185,7 +185,7 @@
   display: inline-block;
   width: 0.55em;
   height: 1.05em;
-  background: var(--accent);
+  background: var(--primary);
   margin-left: 1px;
   vertical-align: text-bottom;
   animation: caretBlink 1s steps(1) infinite;
@@ -226,8 +226,8 @@
   width: 0.5rem;
   height: 0.5rem;
   border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 0 var(--accent-glow);
+  background: var(--primary);
+  box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.25);
   animation: statusPulse 2s ease-out infinite;
 }
 
@@ -278,7 +278,7 @@
 }
 
 .hero-role-typed {
-  color: var(--accent);
+  color: var(--primary);
 }
 
 .hero-headline {
@@ -363,13 +363,13 @@
 
 @keyframes statusPulse {
   0% {
-    box-shadow: 0 0 0 0 rgba(94, 234, 212, 0.45);
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.45);
   }
   70% {
-    box-shadow: 0 0 0 0.55rem rgba(94, 234, 212, 0);
+    box-shadow: 0 0 0 0.55rem rgba(59, 130, 246, 0);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(94, 234, 212, 0);
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0);
   }
 }
 

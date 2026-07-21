@@ -10,7 +10,7 @@
   left: 0;
   right: 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--accent) 20%, var(--accent) 80%, transparent);
+  background: linear-gradient(90deg, transparent, var(--primary) 20%, var(--primary) 80%, transparent);
   opacity: 0.4;
 }
 
@@ -22,7 +22,7 @@
   font-family: var(--font-display);
   font-size: clamp(8rem, 20vw, 14rem);
   font-weight: 800;
-  color: var(--accent);
+  color: var(--primary);
   opacity: 0.03;
   line-height: 1;
   pointer-events: none;
@@ -57,15 +57,15 @@
 }
 
 .projects-filter:hover {
-  color: var(--bg);
-  border-color: var(--accent);
-  background: var(--accent);
+  color: white;
+  border-color: var(--primary);
+  background: var(--primary);
 }
 
 .projects-filter.is-active {
-  color: var(--bg);
-  border-color: var(--accent);
-  background: var(--accent);
+  color: white;
+  border-color: var(--primary);
+  background: var(--primary);
 }
 
 .projects-list {
@@ -102,7 +102,7 @@
   top: 0;
   bottom: 0;
   width: 3px;
-  background: var(--accent);
+  background: var(--primary);
   transform: scaleY(0);
   transform-origin: top;
   transition: transform 0.4s var(--ease-out);
@@ -134,7 +134,7 @@
 }
 
 .project-item:hover .project-index {
-  color: var(--accent);
+  color: var(--primary);
   transform: translateX(4px);
 }
 
@@ -143,7 +143,7 @@
   font-size: 0.7rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--primary);
   background: var(--accent-soft);
   padding: 0.25rem 0.5rem;
   display: inline-block;
@@ -172,7 +172,7 @@
 }
 
 .project-item:hover .project-title {
-  color: var(--accent);
+  color: var(--primary);
 }
 
 .project-role {
@@ -195,7 +195,7 @@
 .project-impact {
   font-family: var(--font-mono);
   font-size: 0.85rem;
-  color: var(--accent);
+  color: var(--primary);
   margin-bottom: 1.25rem;
   display: inline-flex;
   align-items: center;
@@ -206,7 +206,7 @@
   content: '';
   width: 1.5rem;
   height: 1px;
-  background: var(--accent);
+  background: var(--primary);
 }
 
 .project-footer {
@@ -244,13 +244,13 @@
   font-size: 0.85rem;
   color: var(--bg);
   padding: 0.5rem 1rem;
-  border: 1px solid var(--accent);
-  background: var(--accent);
+  border: 1px solid var(--primary);
+  background: var(--primary);
   transition: background 0.25s ease, transform 0.2s ease;
 }
 
 .project-link:hover {
-  background: #7ff5df;
+  background: var(--primary-light);
   transform: translateY(-1px);
 }
 

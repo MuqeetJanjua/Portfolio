@@ -23,7 +23,7 @@
   width: 5px;
   height: 5px;
   margin: -2.5px 0 0 -2.5px;
-  background: var(--accent);
+  background: var(--primary);
   border-radius: 1px;
   will-change: transform;
   transition: width 0.2s ease, height 0.2s ease, margin 0.2s ease, background 0.2s ease,
@@ -37,7 +37,7 @@
   width: 34px;
   height: 34px;
   margin: -17px 0 0 -17px;
-  border: 1px solid rgba(94, 234, 212, 0.55);
+  border: 1px solid rgba(59, 130, 246, 0.55);
   border-radius: 2px;
   will-change: transform;
   transition: width 0.25s var(--ease-out), height 0.25s var(--ease-out),
@@ -47,7 +47,7 @@
 
 .cursor-cross {
   position: absolute;
-  background: rgba(94, 234, 212, 0.45);
+  background: rgba(59, 130, 246, 0.45);
   transition: opacity 0.2s ease;
 }
 
@@ -72,8 +72,8 @@
   width: 48px;
   height: 48px;
   margin: -24px 0 0 -24px;
-  border-color: var(--accent);
-  background: rgba(94, 234, 212, 0.06);
+  border-color: var(--primary);
+  background: rgba(59, 130, 246, 0.06);
 }
 
 .cursor.is-hover .cursor-dot {
@@ -85,7 +85,7 @@
 
 .cursor.is-hover .cursor-cross {
   opacity: 0.85;
-  background: var(--accent);
+  background: var(--primary);
 }
 
 /* Click press */
@@ -93,8 +93,8 @@
   width: 28px;
   height: 28px;
   margin: -14px 0 0 -14px;
-  border-color: var(--accent);
-  background: rgba(94, 234, 212, 0.12);
+  border-color: var(--primary);
+  background: rgba(59, 130, 246, 0.12);
 }
 
 .cursor.is-click .cursor-dot {
@@ -107,7 +107,7 @@
   height: 22px;
   margin: -11px 0 0 -1px;
   border: none;
-  background: var(--accent);
+  background: var(--primary);
   border-radius: 0;
   opacity: 0.9;
 }

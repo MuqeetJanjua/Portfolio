@@ -156,10 +156,6 @@ const Hero = () => {
       </div>
 
       <div className="hero-content">
-        <div className="hero-status">
-          <span className="hero-status-dot" />
-          <span className="hero-status-text">available for hire</span>
-        </div>
         <p className="hero-brand">Muqeet Ahmad</p>
         <p className="hero-role">
           <span className="hero-role-prefix">stack/</span>
