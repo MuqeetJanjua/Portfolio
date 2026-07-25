@@ -46,7 +46,7 @@ const EDUCATION = [
 ];
 
 const STATS = [
-  { value: '15+', label: 'Projects' },
+  { value: '20+', label: 'Projects' },
   { value: '10K+', label: 'Users Reached' },
   { value: '5+', label: 'Years' },
   { value: '24H', label: 'Avg Response' },
