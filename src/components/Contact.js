@@ -4,24 +4,6 @@ import '../styles/Contact.css';
 import '../styles/ScrollAnimation.css';
 import ScrollAnimation from '../utils/ScrollAnimation';
 
-const LINKS = [
-  {
-    label: 'Email',
-    value: 'muqeetahmad25@gmail.com',
-    href: 'mailto:muqeetahmad25@gmail.com',
-  },
-  {
-    label: 'LinkedIn',
-    value: 'linkedin.com/in/muqeet-ahmad-ma',
-    href: 'https://www.linkedin.com/in/muqeet-ahmad-ma/',
-  },
-  {
-    label: 'GitHub',
-    value: 'github.com/MuqeetJanjua',
-    href: 'https://github.com/MuqeetJanjua/',
-  },
-];
-
 const Contact = () => {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -69,9 +51,13 @@ const Contact = () => {
     <section id="contact" className="contact section">
       <div className="container">
         <ScrollAnimation className="fade-up">
-          <div className="section-header">
-            <p className="section-label">06 — Contact</p>
-            <h2 className="section-title">Tell me what you are building</h2>
+          <div className="contact-hero">
+            <h2 className="contact-title">
+              Ready to start
+              <br />
+              <span className="gradient-text">your project?</span>
+            </h2>
+            <div className="divider-glow" />
             <p className="section-subtitle">
               New products, rewrites, or a specific bottleneck — brief context is enough.
             </p>
@@ -81,18 +67,32 @@ const Contact = () => {
         <div className="contact-layout">
           <ScrollAnimation className="fade-up">
             <aside className="contact-aside">
-              {LINKS.map((link) => (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  className="contact-link-row"
-                  target={link.href.startsWith('http') ? '_blank' : undefined}
-                  rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                >
-                  <span className="contact-link-label">{link.label}</span>
-                  <span className="contact-link-value">{link.value}</span>
-                </a>
-              ))}
+              <div className="contact-block">
+                <span className="contact-label">Email</span>
+                <a href="mailto:muqeetahmad25@gmail.com">muqeetahmad25@gmail.com</a>
+              </div>
+              <div className="contact-block">
+                <span className="contact-label">Socials</span>
+                <div className="contact-socials">
+                  <a
+                    href="https://github.com/MuqeetJanjua"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    GitHub
+                  </a>
+                  <a
+                    href="https://www.linkedin.com/in/muqeet-ahmad-ma/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    LinkedIn
+                  </a>
+                </div>
+              </div>
+              <a href="mailto:muqeetahmad25@gmail.com" className="btn btn--primary">
+                Schedule a call
+              </a>
             </aside>
           </ScrollAnimation>
 

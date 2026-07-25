@@ -9,92 +9,118 @@ const PROJECTS = [
   {
     title: 'GanarPro',
     category: 'Full-Stack',
-    role: 'Full-Stack Developer',
-    summary: 'Construction project management — rebuilt core modules, CI/CD, and Celery jobs for a struggling monolith.',
+    summary: 'Construction project management — rebuilt core modules, CI/CD, and Celery jobs.',
     impact: '500+ active projects',
-    stack: ['Django', 'React', 'PostgreSQL', 'Celery', 'Stripe', 'OpenAI'],
-    link: 'https://app.ganarpro.com/',
+    stack: ['Django', 'React', 'PostgreSQL', 'Celery'],
+    link: 'https://www.ganarpro.com/',
+    logo: '/project-logos/ganarpro.png',
   },
   {
     title: 'MovSentry',
     category: 'Full-Stack',
-    role: 'Full-Stack Developer',
     summary:
-      'Built the full cybersecurity training platform from scratch — phishing, voice, SMS, and WhatsApp simulations; peer & bulk campaigns; microtraining; tenant architecture; admin, app, and super-admin dashboards; VPS deployment.',
-    impact: '10K+ users trained · 75% fewer phishing clicks',
-    stack: ['Django', 'React', 'PostgreSQL', 'Redis', 'Celery', 'AWS SES', 'VPS'],
-    link: 'http://admin.movsentry.com/',
+      'Cybersecurity training platform with multi-channel simulations and tenant architecture.',
+    impact: '10K+ users trained',
+    stack: ['Django', 'React', 'Redis', 'AWS'],
+    link: 'http://movsentry.com/',
+    logo: '/project-logos/movsentry.svg',
+  },
+  {
+    title: 'Supplo',
+    category: 'Backend',
+    summary:
+      'Semantic supplier search for manufacturers — Elasticsearch + OpenAI meaning-based retrieval, with filters, pagination, and live re-indexing when database records change.',
+    impact: '500K+ raw materials searchable',
+    stack: ['Django', 'Elasticsearch', 'OpenAI', 'Semantic Search'],
+    link: 'https://www.supplo.co/',
+    logo: '/project-logos/supplo.png',
   },
   {
     title: 'CraftPositions',
     category: 'Full-Stack',
-    role: 'Full-Stack Developer',
-    summary: 'Trades hiring marketplace with skill/location matching, video interviews, and escrow payments.',
-    impact: '60% faster time-to-hire · 10K+ craftsmen',
-    stack: ['Django', 'React', 'PostgreSQL', 'Stripe', 'Jitsi'],
+    summary: 'Trades hiring marketplace with matching, video interviews, and escrow payments.',
+    impact: '60% faster time-to-hire',
+    stack: ['Django', 'React', 'Stripe', 'Jitsi'],
     link: 'https://craftpositions.com/',
+    logo: '/project-logos/craftpositions.png',
   },
   {
-    title: 'Express Subscription Manager',
+    title: 'Express Subscriptions',
     category: 'Backend',
-    role: 'Backend Developer',
-    summary: 'Shopify subscription billing with retries, pause/resume, and dunning for merchant retention.',
-    impact: '40% better subscription retention',
-    stack: ['Rails', 'React', 'PostgreSQL', 'Shopify'],
+    summary: 'Shopify subscription billing with retries, pause/resume, and dunning flows.',
+    impact: '40% better retention',
+    stack: ['Rails', 'PostgreSQL', 'Shopify'],
+    logo: '/project-logos/express-subscriptions.svg',
   },
   {
     title: 'Supplier Sync',
     category: 'Backend',
-    role: 'Backend Developer',
-    summary: 'Multi-supplier inventory sync for dropshippers — pricing rules, conflict resolution, high-volume jobs.',
-    impact: '90% less manual work · 100K+ products/day',
-    stack: ['Rails', 'MongoDB', 'Sidekiq', 'AWS', 'Shopify'],
+    summary: 'Multi-supplier inventory sync for dropshippers at high volume.',
+    impact: '100K+ products/day',
+    stack: ['Rails', 'MongoDB', 'Sidekiq'],
+    logo: '/project-logos/supplier-sync.svg',
   },
   {
     title: 'La Beau POS',
     category: 'Full-Stack',
-    role: 'Full-Stack Developer',
-    summary: 'Salon POS with conflict-aware scheduling, inventory alerts, and end-of-day reconciliation.',
-    impact: '80% fewer schedule conflicts',
-    stack: ['Rails', 'React', 'PostgreSQL', 'AWS S3'],
+    summary: 'Salon POS with conflict-aware scheduling and end-of-day reconciliation.',
+    impact: '80% fewer conflicts',
+    stack: ['Rails', 'React', 'AWS S3'],
     link: 'https://labeaupos.com/',
+    logo: '/project-logos/labeaupos.png',
   },
   {
     title: 'BusinessMajlis',
     category: 'Full-Stack',
-    role: 'Full-Stack Developer',
-    summary: 'AI adoption platform for MENA businesses — tool recommendations, community, and content CMS.',
-    impact: 'Growing AI practitioner community',
-    stack: ['Django', 'React', 'PostgreSQL', 'PostHog'],
+    summary:
+      'AI matching platform for MENA businesses — sellers, buyers, finance partners, and advisors log in, get matched by profile fit, then chat with each other and with admin.',
+    impact: 'Role-based matching & messaging',
+    stack: ['Django', 'React', 'PostgreSQL', 'OpenAI', 'PostHog'],
     link: 'https://businessmajlis.ai/',
+    logo: '/project-logos/businessmajlis.png',
   },
   {
     title: 'E-Medical',
     category: 'Full-Stack',
-    role: 'Full-Stack Developer',
-    summary: 'Verifiable digital medical certificates for Pakistan with QR checks and doctor signatures.',
-    impact: 'Mobile-first certificate flow',
-    stack: ['Django', 'React', 'PostgreSQL', 'Cloudinary'],
+    summary: 'Verifiable digital medical certificates with QR checks and doctor signatures.',
+    impact: 'Mobile-first flow',
+    stack: ['Django', 'React', 'Cloudinary'],
     link: 'https://e-medicalcertificate.com/',
+    logo: '/project-logos/emedical.png',
+  },
+  {
+    title: 'PetroDials',
+    category: 'Full-Stack',
+    summary:
+      'Petrol pump management software — daily fuel & side sales, stock, credit parties, expenses, employee access, and PDF reports on one dashboard.',
+    impact: '100+ petrol pumps',
+    stack: ['Full-Stack', 'Dashboard', 'Reports', 'Multi-user'],
+    link: 'https://petrodials.vercel.app/',
+    logo: '/project-logos/petrodials.png',
   },
 ];
 
 const Projects = () => {
   const [filter, setFilter] = useState('All');
-
+  const [brokenLogos, setBrokenLogos] = useState({});
   const visible =
     filter === 'All' ? PROJECTS : PROJECTS.filter((p) => p.category === filter);
+
+  const markBroken = (title) => {
+    setBrokenLogos((prev) => ({ ...prev, [title]: true }));
+  };
 
   return (
     <section id="projects" className="projects section">
       <div className="container">
         <ScrollAnimation className="fade-up">
-          <div className="section-header projects-header">
+          <div className="projects-header">
             <div>
-              <p className="section-label">03 — Work</p>
-              <h2 className="section-title">Selected projects</h2>
+              <h2 className="section-title">Crafting Digital</h2>
+              <div className="divider-glow" />
               <p className="section-subtitle">
-                Production systems across construction, security, hiring, commerce, and health.
+                Transforming complex challenges into elegant solutions through thoughtful
+                engineering and strategic thinking.
               </p>
             </div>
             <div className="projects-filters" role="tablist" aria-label="Filter projects">
@@ -114,41 +140,41 @@ const Projects = () => {
           </div>
         </ScrollAnimation>
 
-        <div className="projects-list">
+        <div className="projects-grid">
           {visible.map((project, index) => (
             <ScrollAnimation key={project.title} className={`fade-up stagger-${(index % 4) + 1}`}>
-              <article className="project-item">
-                <div className="project-meta">
-                  <span className="project-index mono">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
-                  <span className="project-category">{project.category}</span>
+              <article className="project-card">
+                <div className="project-card-media">
+                  {project.logo && !brokenLogos[project.title] ? (
+                    <img
+                      src={project.logo}
+                      alt={`${project.title} logo`}
+                      className="project-logo"
+                      onError={() => markBroken(project.title)}
+                    />
+                  ) : (
+                    <span className="project-logo-fallback" aria-hidden="true">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                  )}
                 </div>
-                <div className="project-body">
-                  <div className="project-top">
-                    <h3 className="project-title">{project.title}</h3>
-                    <span className="project-role">{project.role}</span>
+                <div className="project-card-body">
+                  <div className="project-card-top">
+                    <h3>{project.title}</h3>
+                    <span>{project.category}</span>
                   </div>
-                  <p className="project-summary">{project.summary}</p>
+                  <p>{project.summary}</p>
                   <p className="project-impact">{project.impact}</p>
-                  <div className="project-footer">
-                    <ul className="project-stack">
-                      {project.stack.map((tech) => (
-                        <li key={tech}>{tech}</li>
-                      ))}
-                    </ul>
-                    {project.link && (
-                      <a
-                        href={project.link}
-                        className="project-link"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        Live site
-                        <span aria-hidden="true"> →</span>
-                      </a>
-                    )}
-                  </div>
+                  <ul>
+                    {project.stack.map((tech) => (
+                      <li key={tech}>{tech}</li>
+                    ))}
+                  </ul>
+                  {project.link && (
+                    <a href={project.link} target="_blank" rel="noopener noreferrer">
+                      Explore Project →
+                    </a>
+                  )}
                 </div>
               </article>
             </ScrollAnimation>

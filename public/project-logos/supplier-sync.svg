@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <rect width="200" height="200" rx="40" fill="#0B1220"/>
+  <rect x="8" y="8" width="184" height="184" rx="34" stroke="url(#g)" stroke-width="3"/>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="200" y2="200">
+      <stop stop-color="#22D3EE"/><stop offset="1" stop-color="#D946EF"/>
+    </linearGradient>
+  </defs>
+  <path d="M58 100h84M118 72l28 28-28 28M82 72L54 100l28 28" stroke="#22D3EE" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="100" y="162" text-anchor="middle" fill="#E8EAED" font-family="Arial,sans-serif" font-size="16" font-weight="700">Supplier Sync</text>
+</svg>

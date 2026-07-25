@@ -4,13 +4,17 @@ import '../styles/Footer.css';
 const Footer = () => {
   const year = new Date().getFullYear();
 
+  const scrollTop = (e) => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
     <footer className="footer">
       <div className="container footer-inner">
         <p className="footer-copy">
+          Copyright © {year} All rights reserved | Design by{' '}
           <span className="footer-brand">Muqeet Ahmad</span>
-          <span className="footer-sep">·</span>
-          <span>&copy; {year}</span>
         </p>
         <div className="footer-links">
           <a href="https://github.com/MuqeetJanjua" target="_blank" rel="noopener noreferrer">
@@ -24,6 +28,9 @@ const Footer = () => {
             LinkedIn
           </a>
           <a href="mailto:muqeetahmad25@gmail.com">Email</a>
+          <a href="#home" className="footer-top" onClick={scrollTop}>
+            Pop to Top
+          </a>
         </div>
       </div>
     </footer>
